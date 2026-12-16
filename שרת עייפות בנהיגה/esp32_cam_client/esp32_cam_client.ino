@@ -19,7 +19,7 @@
 // ======== לשנות לפי הרשת והמחשב שלך ========
 const char* WIFI_SSID     = "Modin-Students";
 const char* WIFI_PASSWORD = "";
-const char* SERVER_URL    = "http://192.168.18.56:5000/detect";  // ה-IP שהשרת מדפיס כשהוא עולה
+const char* SERVER_URL    = "http://192.168.20.79:5000/detect";  // ה-IP שהשרת מדפיס כשהוא עולה
 // ===========================================
 
 const int LED_PIN = 33;          // נורית אדומה קטנה, פעילה ב-LOW

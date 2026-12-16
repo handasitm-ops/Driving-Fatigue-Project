@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Run server",
+      "type": "process",
+      "command": "python",
+      "args": ["${workspaceFolder}/Driver_Fatigue_System/server/server.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Upload camera (ESP32-CAM)",
+      "type": "process",
+      "command": "C:/Program Files/Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe",
+      "args": [
+        "compile", "--upload",
+        "--fqbn", "esp32:esp32:esp32cam",
+        "--port", "${input:port}",
+        "${workspaceFolder}/Driver_Fatigue_System/esp32_cam_client"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Upload alert board (screen + MP3)",
+      "type": "process",
+      "command": "C:/Program Files/Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe",
+      "args": [
+        "compile", "--upload",
+        "--fqbn", "esp32:esp32:esp32",
+        "--port", "${input:port}",
+        "${workspaceFolder}/Driver_Fatigue_System/alert_board"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "port",
+      "type": "promptString",
+      "description": "COM port (Device Manager > Ports)",
+      "default": "COM3"
+    }
+  ]
+}
